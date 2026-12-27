@@ -1,3 +1,5 @@
+document.addEventListener("DOMContentLoaded", renderGrid);
+
 const screen = document.querySelector(".container");
 const screenSize = parseFloat(window.getComputedStyle(screen).width);
 let gridSize = 16;
@@ -60,4 +62,11 @@ function updateGridSize() {
   }
 }
 
-document.addEventListener("DOMContentLoaded", renderGrid);
+function updateColor(opacity) {
+  const r = Math.ceil(Math.random() * 255);
+  const g = Math.ceil(Math.random() * 255);
+  const b = Math.ceil(Math.random() * 255);
+
+  const rgba = `rgba(${r},${g},${b},${opacity})`;
+  return rgba;
+}
