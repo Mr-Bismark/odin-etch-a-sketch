@@ -6,6 +6,10 @@
 
 body {
   background-color: rgba(133, 36, 36, 0.226);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100vh;
 }
 .container {
   margin: 20px auto;
@@ -23,7 +27,7 @@ body {
 
 .gridSize {
   padding: 20px;
-  margin: 20px 0 60px 0;
+  margin: 20px 0 50px 0;
   font-size: 1.2em;
   border-radius: 10px;
   border: none;
@@ -35,4 +39,11 @@ body {
 
 .window {
   text-align: center;
+}
+
+footer,
+h1 {
+  text-align: center;
+  background-color: rgba(187, 10, 40, 0.096);
+  padding: 10px;
 }
