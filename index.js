@@ -10,28 +10,38 @@ let colored = false;
 let gridStat = `${gridSize} x ${gridSize}`;
 let toolStat = `🖌️`;
 let modeStat = `⬛`;
+let isDrawing = false;
 
-function draw(event) {
-  if (blankScreen) {
-    blankScreen = false;
+screen.addEventListener("mousedown", (event) => {
+  isDrawing = true;
+  if (event.target.classList.contains("pixel") && event.buttons === 1) {
+    draw(event.target);
   }
-  const elem = event.currentTarget;
-  const currOpac = parseFloat(elem.dataset.opacity ?? 1);
-  const newOpac = Math.max(0, +(currOpac - 0.1).toFixed(1));
-  if (elem.dataset.erased === "true") {
-    elem.dataset.opacity = 1;
-  } else {
-    elem.dataset.opacity = newOpac;
-  }
+});
+window.addEventListener("mouseup", () => (isDrawing = false));
 
-  if (eraser) {
-    if (!blankScreen) {
-      elem.style.backgroundColor = "white";
-      elem.dataset.erased = true;
+function draw(elem) {
+  if (isDrawing) {
+    if (blankScreen) {
+      blankScreen = false;
     }
-  } else {
-    elem.style.backgroundColor = updateColor(newOpac);
-    elem.dataset.erased = false;
+    const currOpac = parseFloat(elem.dataset.opacity ?? 1);
+    const newOpac = Math.max(0, +(currOpac - 0.1).toFixed(1));
+    if (elem.dataset.erased === "true") {
+      elem.dataset.opacity = 1;
+    } else {
+      elem.dataset.opacity = newOpac;
+    }
+
+    if (eraser) {
+      if (!blankScreen) {
+        elem.style.backgroundColor = "white";
+        elem.dataset.erased = true;
+      }
+    } else {
+      elem.style.backgroundColor = updateColor(newOpac);
+      elem.dataset.erased = false;
+    }
   }
 }
 
@@ -47,8 +57,7 @@ function renderGrid() {
     pixel.className = "pixel";
     pixel.dataset.erased = false;
     screen.appendChild(pixel);
-    pixel.addEventListener("mouseover", draw);
-    pixel.addEventListener("dblclick", clearScreen);
+    pixel.addEventListener("mouseenter", () => draw(pixel));
   }
   gridStat = `${gridSize} x ${gridSize}`;
   updateStatus();
@@ -56,7 +65,7 @@ function renderGrid() {
 
 function updateGridSize() {
   let newSize = prompt("Enter new grid size between 1 - 100 ");
-  if (newSize != null && newSize.trim() != "" && !Number.isNaN(newSize)) {
+  if (newSize != null && newSize.trim() != "" && Number.isNaN(newSize)) {
     newSize = Number(newSize);
 
     if (newSize > 100 || newSize < 1) {
@@ -138,4 +147,14 @@ function updateStatus() {
   grid.textContent = `Grid: ${gridStat}`;
   tool.innerHTML = `<span>Tool: </span> ${toolStat}`;
   mode.textContent = `Mode: ${modeStat}`;
+}
+
+function realDraw() {
+  /*  
+  call draw() when there's a mousedown inside screen
+  end draw() when there's a mouseup in screen;
+
+
+
+  */
 }
