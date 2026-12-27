@@ -44,6 +44,8 @@ body {
 footer,
 h1 {
   text-align: center;
-  background-color: rgba(187, 10, 40, 0.096);
+  background-color: rgba(187, 10, 39, 0.514);
   padding: 10px;
+  color: rgba(255, 255, 255, 0.753);
+  font-family: Arial, Helvetica, sans-serif;
 }
