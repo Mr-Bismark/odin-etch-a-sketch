@@ -7,11 +7,24 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <h1>Etch a Sketch</h1>
-    <div class="window">
-      <button class="gridSize" onclick="updateGridSize()">Change Grid</button>
-      <div class="container"></div>
-    </div>
+    <header>
+      <h1>Etch a Sketch</h1>
+    </header>
+
+    <main>
+      <div class="controls">
+        <button id="gridSize" class="control" onclick="updateGridSize()">
+          Change Grid
+        </button>
+        <button class="control" id="clearButton" onclick="clearScreen()">
+          Clear Screen
+        </button>
+      </div>
+
+      <div class="window">
+        <div class="container"></div>
+      </div>
+    </main>
 
     <footer>Bismark Boateng made it 😉</footer>
 
