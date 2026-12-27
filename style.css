@@ -23,7 +23,7 @@ body {
 
 .gridSize {
   padding: 20px;
-  margin: 20px;
+  margin: 20px 0 60px 0;
   font-size: 1.2em;
   border-radius: 10px;
   border: none;
