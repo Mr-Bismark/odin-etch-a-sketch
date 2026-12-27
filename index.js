@@ -90,7 +90,7 @@ function erase() {
   eraser = true;
 }
 
-function pen() {
+function brush() {
   eraser = false;
 }
 
