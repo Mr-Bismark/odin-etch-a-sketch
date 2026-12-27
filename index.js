@@ -66,7 +66,11 @@ function renderGrid() {
 
 function updateGridSize() {
   let newSize = prompt("Enter new grid size between 1 - 100 ");
-  if (newSize != null && newSize.trim() != "" && Number.isNaN(newSize)) {
+  if (
+    newSize != null &&
+    newSize.trim() != "" &&
+    !Number.isNaN(Number(newSize))
+  ) {
     newSize = Number(newSize);
 
     if (newSize > 100 || newSize < 1) {
@@ -148,14 +152,4 @@ function updateStatus() {
   grid.textContent = `Grid: ${gridStat}`;
   tool.innerHTML = `<span>Tool: </span> ${toolStat}`;
   mode.textContent = `Mode: ${modeStat}`;
-}
-
-function realDraw() {
-  /*  
-  call draw() when there's a mousedown inside screen
-  end draw() when there's a mouseup in screen;
-
-
-
-  */
 }
