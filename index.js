@@ -47,9 +47,14 @@ function updateGridSize() {
   let newSize = prompt("Enter new grid size: ");
   if (newSize != null && newSize.trim() != "" && !Number.isNaN(newSize)) {
     newSize = Number(newSize);
-    gridSize = newSize;
 
-    renderGrid();
+    if (newSize > 100) {
+      alert("Size is too big. Enter something between 1 - 100");
+    } else {
+      gridSize = newSize;
+
+      renderGrid();
+    }
   } else {
     alert("Invalid size");
   }
