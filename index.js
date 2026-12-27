@@ -7,6 +7,9 @@ let blankScreen = true;
 let eraser = false;
 let monochrome = true;
 let colored = false;
+let gridStat = `${gridSize} x ${gridSize}`;
+let toolStat = `🖌️`;
+let modeStat = `⬛`;
 
 function draw(event) {
   if (blankScreen) {
@@ -47,6 +50,8 @@ function renderGrid() {
     pixel.addEventListener("mouseover", draw);
     pixel.addEventListener("dblclick", clearScreen);
   }
+  gridStat = `${gridSize} x ${gridSize}`;
+  updateStatus();
 }
 
 function updateGridSize() {
@@ -84,22 +89,53 @@ function clearScreen() {
     renderGrid();
     blankScreen = true;
   }
+  brush();
 }
 
 function erase() {
   eraser = true;
+  toolStat = `<svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"
+            />
+            <path d="M22 21H7" />
+            <path d="m5 11 9 9" />
+          </svg>`;
+  updateStatus();
 }
 
 function brush() {
   eraser = false;
+  toolStat = `🖌️`;
+  updateStatus();
 }
 
 function changeDrawMode() {
   if (monochrome) {
     monochrome = false;
     colored = true;
+    modeStat = `🌈`;
   } else {
     colored = false;
     monochrome = true;
+    modeStat = `⬛`;
   }
+  updateStatus();
+}
+
+function updateStatus() {
+  const grid = document.querySelector("#grid");
+  const tool = document.querySelector("#tool");
+  const mode = document.querySelector("#mode");
+
+  grid.textContent = `Grid: ${gridStat}`;
+  tool.innerHTML = `<span>Tool: </span> ${toolStat}`;
+  mode.textContent = `Mode: ${modeStat}`;
 }
