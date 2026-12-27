@@ -10,7 +10,6 @@ body {
 .container {
   margin: 20px auto;
   background-color: black;
-  border-radius: 10px;
   width: 700px;
   height: 700px;
   display: flex;
