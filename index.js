@@ -5,6 +5,8 @@ const screenSize = parseFloat(window.getComputedStyle(screen).width);
 let gridSize = 16;
 let blankScreen = true;
 let eraser = false;
+let monochrome = true;
+let colored = false;
 
 function draw(event) {
   if (blankScreen) {
@@ -68,7 +70,13 @@ function updateColor(opacity) {
   const r = Math.floor(Math.random() * 256);
   const g = Math.floor(Math.random() * 256);
   const b = Math.floor(Math.random() * 256);
-  return `rgba(${r},${g},${b},${opacity})`;
+
+  if (colored) {
+    return `rgba(${r},${g},${b},${opacity})`;
+  }
+  if (monochrome) {
+    return `rgba(255, 255, 255,${opacity})`;
+  }
 }
 
 function clearScreen() {
@@ -84,4 +92,14 @@ function erase() {
 
 function pen() {
   eraser = false;
+}
+
+function changeDrawMode() {
+  if (monochrome) {
+    monochrome = false;
+    colored = true;
+  } else {
+    colored = false;
+    monochrome = true;
+  }
 }
