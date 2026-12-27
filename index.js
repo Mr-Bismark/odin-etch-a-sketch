@@ -10,10 +10,9 @@ let colored = false;
 let gridStat = `${gridSize} x ${gridSize}`;
 let toolStat = `🖌️`;
 let modeStat = `⬛`;
-let isDrawing = false;
 
 screen.addEventListener("mousedown", (event) => {
-  isDrawing = true;
+  event.preventDefault();
   if (event.target.classList.contains("pixel") && event.buttons === 1) {
     draw(event.target);
   }
@@ -21,27 +20,25 @@ screen.addEventListener("mousedown", (event) => {
 window.addEventListener("mouseup", () => (isDrawing = false));
 
 function draw(elem) {
-  if (isDrawing) {
-    if (blankScreen) {
-      blankScreen = false;
-    }
-    const currOpac = parseFloat(elem.dataset.opacity ?? 1);
-    const newOpac = Math.max(0, +(currOpac - 0.1).toFixed(1));
-    if (elem.dataset.erased === "true") {
-      elem.dataset.opacity = 1;
-    } else {
-      elem.dataset.opacity = newOpac;
-    }
+  if (blankScreen) {
+    blankScreen = false;
+  }
+  const currOpac = parseFloat(elem.dataset.opacity ?? 1);
+  const newOpac = Math.max(0, +(currOpac - 0.1).toFixed(1));
+  if (elem.dataset.erased === "true") {
+    elem.dataset.opacity = 1;
+  } else {
+    elem.dataset.opacity = newOpac;
+  }
 
-    if (eraser) {
-      if (!blankScreen) {
-        elem.style.backgroundColor = "white";
-        elem.dataset.erased = true;
-      }
-    } else {
-      elem.style.backgroundColor = updateColor(newOpac);
-      elem.dataset.erased = false;
+  if (eraser) {
+    if (!blankScreen) {
+      elem.style.backgroundColor = "white";
+      elem.dataset.erased = true;
     }
+  } else {
+    elem.style.backgroundColor = updateColor(newOpac);
+    elem.dataset.erased = false;
   }
 }
 
@@ -57,7 +54,11 @@ function renderGrid() {
     pixel.className = "pixel";
     pixel.dataset.erased = false;
     screen.appendChild(pixel);
-    pixel.addEventListener("mouseenter", () => draw(pixel));
+    pixel.addEventListener("mouseover", (event) => {
+      if (event.buttons === 1) {
+        draw(pixel);
+      }
+    });
   }
   gridStat = `${gridSize} x ${gridSize}`;
   updateStatus();
