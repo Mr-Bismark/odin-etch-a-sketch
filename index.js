@@ -4,6 +4,8 @@ const screen = document.querySelector(".container");
 const screenSize = parseFloat(window.getComputedStyle(screen).width);
 let gridSize = 16;
 let blankScreen = true;
+let pen = true;
+let eraser = false;
 
 function draw(event) {
   if (blankScreen) {
@@ -13,7 +15,14 @@ function draw(event) {
   const currOpac = parseFloat(elem.dataset.opacity ?? 1);
   const newOpac = Math.max(0, +(currOpac - 0.1).toFixed(1));
   elem.dataset.opacity = newOpac;
-  elem.style.backgroundColor = updateColor(newOpac);
+
+  if (eraser) {
+    if (!blankScreen) {
+      elem.style.backgroundColor = "white";
+    }
+  } else {
+    elem.style.backgroundColor = updateColor(newOpac);
+  }
 }
 
 function renderGrid() {
@@ -61,4 +70,8 @@ function clearScreen() {
     renderGrid();
     blankScreen = true;
   }
+}
+
+function erase() {
+  eraser = true;
 }
