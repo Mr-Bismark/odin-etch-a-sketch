@@ -1,8 +1,7 @@
 const screen = document.querySelector(".container");
 const screenSize = parseFloat(window.getComputedStyle(screen).width);
 let gridSize = 16;
-let pixDim = screenSize / gridSize;
-let pixDensity = Math.pow(gridSize, 2);
+let firstRender = true;
 
 function dim(event) {
   const elem = event.currentTarget;
@@ -12,17 +11,48 @@ function dim(event) {
 }
 
 function renderGrid() {
-  for (let i = 0; i < pixDensity; i++) {
-    const pixel = document.createElement("div");
-    pixel.style.width = `${pixDim}px`;
-    pixel.style.height = `${pixDim}px`;
-    pixel.style.opacity = 1;
-    pixel.className = "pixel";
-    screen.appendChild(pixel);
-    pixel.addEventListener("mouseover", dim);
+  if (!firstRender) {
+    screen.replaceChildren();
+    let pixDim = screenSize / gridSize;
+    let pixDensity = Math.pow(gridSize, 2);
+
+    for (let i = 0; i < pixDensity; i++) {
+      const pixel = document.createElement("div");
+      pixel.style.width = `${pixDim}px`;
+      pixel.style.height = `${pixDim}px`;
+      pixel.style.opacity = 1;
+      pixel.className = "pixel";
+      screen.appendChild(pixel);
+      pixel.addEventListener("mouseover", dim);
+    }
+  } else {
+    let pixDim = screenSize / gridSize;
+    let pixDensity = Math.pow(gridSize, 2);
+
+    for (let i = 0; i < pixDensity; i++) {
+      const pixel = document.createElement("div");
+      pixel.style.width = `${pixDim}px`;
+      pixel.style.height = `${pixDim}px`;
+      pixel.style.opacity = 1;
+      pixel.className = "pixel";
+      screen.appendChild(pixel);
+      pixel.addEventListener("mouseover", dim);
+    }
   }
+
+  firstRender = false;
 }
 
-function updateGridSize() {}
+function updateGridSize() {
+  let newSize = prompt("Enter new grid size: ");
+  if (newSize != null && newSize.trim() != "" && !Number.isNaN(newSize)) {
+    newSize = Number(newSize);
+    gridSize = newSize;
+
+    renderGrid();
+  } else {
+    alert("Invalid size");
+  }
+}
 
 document.addEventListener("DOMContentLoaded", renderGrid);
