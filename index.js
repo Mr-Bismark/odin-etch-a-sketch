@@ -13,14 +13,20 @@ function draw(event) {
   const elem = event.currentTarget;
   const currOpac = parseFloat(elem.dataset.opacity ?? 1);
   const newOpac = Math.max(0, +(currOpac - 0.1).toFixed(1));
-  elem.dataset.opacity = newOpac;
+  if (elem.dataset.erased === "true") {
+    elem.dataset.opacity = 1;
+  } else {
+    elem.dataset.opacity = newOpac;
+  }
 
   if (eraser) {
     if (!blankScreen) {
       elem.style.backgroundColor = "white";
+      elem.dataset.erased = true;
     }
   } else {
     elem.style.backgroundColor = updateColor(newOpac);
+    elem.dataset.erased = false;
   }
 }
 
@@ -34,6 +40,7 @@ function renderGrid() {
     pixel.style.width = `${pixDim}px`;
     pixel.style.height = `${pixDim}px`;
     pixel.className = "pixel";
+    pixel.dataset.erased = false;
     screen.appendChild(pixel);
     pixel.addEventListener("mouseover", draw);
     pixel.addEventListener("dblclick", clearScreen);
