@@ -4,7 +4,6 @@ const screen = document.querySelector(".container");
 const screenSize = parseFloat(window.getComputedStyle(screen).width);
 let gridSize = 16;
 let blankScreen = true;
-let pen = true;
 let eraser = false;
 
 function draw(event) {
@@ -74,4 +73,8 @@ function clearScreen() {
 
 function erase() {
   eraser = true;
+}
+
+function pen() {
+  eraser = false;
 }
