@@ -3,8 +3,12 @@ document.addEventListener("DOMContentLoaded", renderGrid);
 const screen = document.querySelector(".container");
 const screenSize = parseFloat(window.getComputedStyle(screen).width);
 let gridSize = 16;
+let blankScreen = true;
 
-function dim(event) {
+function draw(event) {
+  if (blankScreen) {
+    blankScreen = false;
+  }
   const elem = event.currentTarget;
   const currOpac = parseFloat(elem.dataset.opacity ?? 1);
   const newOpac = Math.max(0, +(currOpac - 0.1).toFixed(1));
@@ -23,7 +27,8 @@ function renderGrid() {
     pixel.style.height = `${pixDim}px`;
     pixel.className = "pixel";
     screen.appendChild(pixel);
-    pixel.addEventListener("mouseover", dim);
+    pixel.addEventListener("mouseover", draw);
+    pixel.addEventListener("dblclick", clearScreen);
   }
 }
 
@@ -49,4 +54,11 @@ function updateColor(opacity) {
   const g = Math.floor(Math.random() * 256);
   const b = Math.floor(Math.random() * 256);
   return `rgba(${r},${g},${b},${opacity})`;
+}
+
+function clearScreen() {
+  if (!blankScreen) {
+    renderGrid();
+    blankScreen = true;
+  }
 }
