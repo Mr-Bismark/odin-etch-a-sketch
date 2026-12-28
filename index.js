@@ -44,13 +44,13 @@ function draw(elem) {
 
 function renderGrid() {
   screen.replaceChildren();
-  const pixDim = screenSize / gridSize;
+  const pixDim = 100 / gridSize;
   const pixDensity = Math.pow(gridSize, 2);
 
   for (let i = 0; i < pixDensity; i++) {
     const pixel = document.createElement("div");
-    pixel.style.width = `${pixDim}px`;
-    pixel.style.height = `${pixDim}px`;
+    pixel.style.width = `${pixDim}%`;
+    pixel.style.height = `${pixDim}%`;
     pixel.className = "pixel";
     pixel.dataset.erased = false;
     screen.appendChild(pixel);
