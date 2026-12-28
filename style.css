@@ -15,20 +15,26 @@ body {
   margin: 20px auto;
   background-color: black;
   width: 90vmin;
-  max-width: 700px;
+  max-width: 600px;
   aspect-ratio: 1 / 1;
   display: flex;
   flex-wrap: wrap;
   box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.185);
+  flex-shrink: 1;
 }
 
 .pixel {
   background-color: white;
 }
 
+.pixel.border {
+  border: 1px solid rgba(0, 0, 0, 0.075);
+  box-shadow: 1px 1px 1px rgba(255, 255, 255, 0.753);
+}
+
 .control {
-  padding: 20px;
-  font-size: 1.2em;
+  padding: 15px;
+  font-size: 1.1em;
   border-radius: 10px;
   border: none;
   background-color: rgba(0, 2, 1, 0.658);
@@ -41,41 +47,33 @@ body {
   text-align: center;
 }
 
-footer,
-h1 {
-  text-align: center;
-  background-color: rgba(187, 10, 39, 0.514);
-  padding: 10px;
-  color: rgba(255, 255, 255, 0.753);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
 main {
   display: flex;
   justify-content: center;
   gap: 50px;
-  padding: 10px;
+  padding: 20px;
   align-items: center;
   flex: 1;
 }
 
 .controls {
   background-color: rgb(255, 255, 255);
-  padding: 20px;
+  padding: 10px;
   border-radius: 10px;
   box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.438);
   display: flex;
   flex-direction: column;
-  height: 100%;
   justify-content: space-evenly;
   gap: 10px;
+  flex-shrink: 0;
 }
 
 .statusBar {
   display: flex;
-  justify-content: space-around;
+  justify-content: space-evenly;
   gap: 10px;
   width: 90vmin;
+  max-width: 500px;
   background-color: white;
   margin: 30px auto 0 auto;
   padding: 10px;
