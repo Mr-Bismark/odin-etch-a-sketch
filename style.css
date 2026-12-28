@@ -66,15 +66,16 @@ main {
   box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.438);
   display: flex;
   flex-direction: column;
-  height: 600px;
+  height: 100%;
   justify-content: space-evenly;
+  gap: 10px;
 }
 
 .statusBar {
   display: flex;
   justify-content: space-around;
   gap: 10px;
-  width: 700px;
+  width: 90vmin;
   background-color: white;
   margin: 30px auto 0 auto;
   padding: 10px;
