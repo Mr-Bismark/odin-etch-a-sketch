@@ -7,14 +7,7 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header>
-      <h1>Etch a Sketch</h1>
-      <div class="statusBar">
-        <div id="grid"></div>
-        <div id="tool"></div>
-        <div id="mode"></div>
-      </div>
-    </header>
+    <header></header>
 
     <main>
       <div class="controls">
@@ -46,14 +39,18 @@
         <button class="control" id="changeMode" onclick="changeDrawMode()">
           Toggle color mode
         </button>
+        <button class="control" onclick="showBorders()">Show Borders</button>
       </div>
 
       <div class="window">
+        <div class="statusBar">
+          <div id="grid"></div>
+          <div id="tool"></div>
+          <div id="mode"></div>
+        </div>
         <div class="container"></div>
       </div>
     </main>
-
-    <footer>Bismark Boateng made it 😉</footer>
 
     <script src="index.js"></script>
   </body>
