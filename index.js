@@ -153,3 +153,10 @@ function updateStatus() {
   tool.innerHTML = `<span>Tool: </span> ${toolStat}`;
   mode.textContent = `Mode: ${modeStat}`;
 }
+
+function showBorders() {
+  const pixels = document.querySelectorAll(".pixel");
+  for (let each of pixels) {
+    each.classList.toggle("border");
+  }
+}
